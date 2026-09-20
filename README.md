@@ -60,4 +60,4 @@ jupyter notebook
 
 ---
 
-*Built as assignment 1 in a neural networks course, May 2026. The notebook directories keep their original Swedish names so the notebooks' internal links stay intact.*
+*Built as a course assignment, May 2026. The notebook directories keep their original Swedish names so the notebooks' internal links stay intact.*
