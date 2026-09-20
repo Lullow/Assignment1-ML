@@ -1,46 +1,46 @@
-# Assignment 1 – Neurala nätverk från grunden till GPU
+# Neural Networks: From Scratch to GPU
 
-Uppgiften bygger upp förståelse för artificiella neurala nätverk steg för steg: från en enskild neuron i ren Python, via lager i NumPy, till träning av MLP:er och transfer learning i PyTorch.
+Builds up an understanding of artificial neural networks step by step: from a single neuron in pure Python, via layers in NumPy, to training MLPs and transfer learning in PyTorch.
 
-## Upplägg och tanke bakom strukturen
+## Structure and the thinking behind it
 
-Delarna är medvetet ordnade för att visa en utvecklingskurva. I del 1 hålls implementationen enkel utan optimering — syftet är att bygga grundförståelse. I del 2 introduceras tekniker som förbättrar nätverket (augmentation, dropout, weight decay m.m.), och i del 3 tillämpas dessa kunskaper i ett mer verkligt experiment med transfer learning och utförligare resultatanalys.
+The parts are deliberately ordered to show a progression. In part 1 the implementation is kept simple and unoptimised — the point is to build fundamental understanding. Part 2 introduces techniques that improve the network (augmentation, dropout, weight decay and more), and part 3 applies that knowledge in a more realistic experiment with transfer learning and a fuller analysis of the results.
 
-Tidigare delar har inte korrigerats i efterhand, just för att progressionen ska synas.
+Earlier parts have deliberately not been corrected in hindsight, precisely so that the progression stays visible.
 
-## Innehåll
+## Contents
 
-### Del 1 – Neuroner och lager (`del1_neuroner_och_lager/`)
+### Part 1 – Neurons and layers (`del1_neuroner_och_lager/`)
 
-| Notebook | Beskrivning |
+| Notebook | Description |
 |----------|-------------|
-| A1 – Manuell Neuron Python | Implementerar en neuron med ren Python och `math` |
-| A2 – Neuron NumPy Dot Product | Samma neuron, men med NumPys dot product |
-| B – ANN Lager NumPy | Bygger ett helt lager av neuroner i NumPy |
-| C – ANN MLP PyTorch MNIST | Tränar ett MLP-nätverk på MNIST med PyTorch |
-| D – ANN MLP PyTorch CUDA MNIST | Samma MLP, men med CUDA-acceleration |
+| A1 – Manual Neuron Python | Implements a neuron in pure Python with `math` |
+| A2 – Neuron NumPy Dot Product | The same neuron, but with NumPy's dot product |
+| B – ANN Layer NumPy | Builds a full layer of neurons in NumPy |
+| C – ANN MLP PyTorch MNIST | Trains an MLP on MNIST with PyTorch |
+| D – ANN MLP PyTorch CUDA MNIST | The same MLP, but with CUDA acceleration |
 
-Inga optimeringsmetoder används i denna del — fokus ligger på att förstå grunderna.
+No optimisation methods are used in this part — the focus is on understanding the fundamentals.
 
-### Del 2 – Power-ups (`del2_power_ups/`)
+### Part 2 – Power-ups (`del2_power_ups/`)
 
-Utforskar tekniker som förbättrar träning: data augmentation, dropout, weight decay och djupare CNN-arkitekturer. Alla experiment jämförs i en resultattabell.
+Explores techniques that improve training: data augmentation, dropout, weight decay and deeper CNN architectures. All experiments are compared in a results table.
 
-### Del 3 – Transfer learning (`del3_transfer_learning/`)
+### Part 3 – Transfer learning (`del3_transfer_learning/`)
 
-Använder en förtränad ResNet-50 för bildklassificering (Oxford-IIIT Pet) med fine-tuning, TensorBoard-loggning och utförlig resultatanalys inklusive confusion matrix och classification report.
+Uses a pre-trained ResNet-50 for image classification (Oxford-IIIT Pet) with fine-tuning, TensorBoard logging and a full analysis of the results including a confusion matrix and classification report.
 
-## Reflektioner
+## Reflections
 
-- **Del 2:** I efterhand uppmärksammades att modell, data augmentation och regularisering ändrades samtidigt mellan experiment, vilket gör det svårt att isolera effekten av varje enskild förändring. En förbättring vore att använda hyperparameter tuning där bara en variabel ändras åt gången (t.ex. learning rate, sedan dropout, sedan batch size).
-- **Del 3:** Här läggs störst fokus på att genomföra ett mer verkligt experiment med tydligare resultatanalys och jämförelse mellan en scratch-CNN och transfer learning med ResNet-50.
+- **Part 2:** In hindsight, the model, the data augmentation and the regularisation were all changed at the same time between experiments, which makes it hard to isolate the effect of each individual change. A better approach would be hyperparameter tuning where only one variable changes at a time (learning rate, then dropout, then batch size).
+- **Part 3:** The emphasis here is on running a more realistic experiment with a clearer analysis of the results and a comparison between a from-scratch CNN and transfer learning with ResNet-50.
 
-## Kom igång
+## Getting started
 
-### Krav
+### Requirements
 
 - Python 3.10+
-- CUDA-kompatibel GPU (valfritt, krävs för notebook D)
+- A CUDA-capable GPU (optional, required for notebook D)
 
 ### Installation
 
@@ -52,8 +52,12 @@ source .venv/bin/activate   # Linux/macOS
 pip install -r requirements.txt
 ```
 
-Starta sedan Jupyter:
+Then start Jupyter:
 
 ```bash
 jupyter notebook
 ```
+
+---
+
+*Built as assignment 1 in a neural networks course, May 2026. The notebook directories keep their original Swedish names so the notebooks' internal links stay intact.*
